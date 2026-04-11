@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstudiaApp</title>
+<style>
+* { box-sizing: border-box; }
+body { background: #0D0D1A; color: #E0E0E0; font-family: Arial; margin: 0; padding: 16px; padding-bottom: 80px; transition: all 0.3s; }
+body.hacker { background: #000000; color: #00FF00; font-family: 'Courier New', monospace; }
+h1 { color: #6C5CE7; text-align: center; font-size: 22px; margin: 12px 0; }
+body.hacker h1 { color: #00FF00; text-shadow: 0 0 10px #00FF00; }
+h2 { color: #8A8A9E; font-size: 14px; margin: 12px 0 8px 0; font-weight: normal; }
+body.hacker h2 { color: #00AA00; }
+.card { background: #1A1A2E; border-radius: 16px; padding: 16px; margin: 12px 0; }
+body.hacker.card { background: #0A0A0A; border: 1px solid #00FF00; box-shadow: 0 0 5px #00FF00; }
+.card-flex { display: flex; gap: 10px; }
+.card-mini { background: #1A1A2E; border-radius: 16px; padding: 16px; flex: 1; text-align: center; }
+body.hacker.card-mini { background: #0A0A0A; border: 1px solid #00FF00; }
+.numero { font-size: 28px; font-weight: bold; margin-top: 8px; }
+.verde { color: #4ECDC4; }
+body.hacker.verde { color: #00FF00; }
+.morado { color: #6C5CE7; }
+body.hacker.morado { color: #00FF00; }
+button { background: #6C5CE7; color: white; border: none; padding: 12px; border-radius: 12px; width: 100%; font-size: 16px; margin: 8px 0; cursor: pointer; }
+body.hacker button { background: #003300; color: #00FF00; border: 1px solid #00FF00; }
+input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #2A2A3E; background: #1A1A2E; color: white; margin: 8px 0; font-size: 16px; }
+body.hacker input, body.hacker select { background: #000000; color: #00FF00; border: 1px solid #00FF00; }
+.header-inicio { position: relative; }
+.btn-ajustes { position: absolute; top: 0; right: 0; width: auto; padding: 8px; background: transparent; border: none; }
+.btn-ajustes svg { width: 24px; height: 24px; fill: #8A8A9E; }
+body.hacker.btn-ajustes svg { fill: #00FF00; }
+.tarea { background: #1A1A2E; padding: 12px; margin: 8px 0; border-radius: 12px; display: flex; align-items: center; gap: 12px; }
+body.hacker.tarea { background: #0A0A0A; border: 1px solid #00AA00; }
+.tarea-texto { flex: 1; }
+.tarea-texto.completada { text-decoration: line-through; color: #8A8A9E; }
+body.hacker.tarea-texto.completada { color: #006600; }
+.check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #6C5CE7; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+body.hacker.check { border: 2px solid #00FF00; }
+.check.activo { background: #6C5CE7; }
+body.hacker.check.activo { background: #00FF00; }
+.check svg { width: 16px; height: 16px; fill: white; display: none; }
+body.hacker.check.activo svg { fill: #000000; }
+.check.activo svg { display: block; }
+.materia { background: #1A1A2E; border-radius: 12px; padding: 14px; margin: 8px 0; position: relative; }
+body.hacker.materia { background: #0A0A0A; border: 1px solid #00AA00; }
+.materia-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.materia-nombre { font-weight: bold; }
+.materia-nota { font-size: 18px; font-weight: bold; color: #4ECDC4; }
+body.hacker.materia-nota { color: #00FF00; }
+.btn-borrar-materia { position: absolute; top: 8px; right: 8px; width: auto; padding: 4px 8px; font-size: 12px; background: #FF4757; margin: 0; }
+body.hacker.btn-borrar-materia { background: #330000; color: #FF0000; border: 1px solid #FF0000; }
+.barra { width: 100%; height: 8px; background: #2A2A3E; border-radius: 4px; overflow: hidden; }
+body.hacker.barra { background: #003300; }
+.barra-relleno { height: 100%; background: #6C5CE7; }
+body.hacker.barra-relleno { background: #00FF00; box-shadow: 0 0 10px #00FF00; }
+.promedio-box { background: #6C5CE7; text-align: center; padding: 20px; }
+body.hacker.promedio-box { background: #003300; border: 1px solid #00FF00; }
+.promedio-num { font-size: 40px; font-weight: bold; color: white; }
+body.hacker.promedio-num { color: #00FF00; text-shadow: 0 0 10px #00FF00; }
+.empty { text-align: center; color: #8A8A9E; padding: 30px 20px; }
+.nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1A1A2E; display: flex; padding: 8px 0; border-top: 1px solid #2A2A3E; }
+body.hacker.nav { background: #000000; border-top: 1px solid #00FF00; }
+.nav.oculto { display: none; }
+.nav-item { flex: 1; text-align: center; padding: 6px; color: #8A8A9E; font-size: 11px; cursor: pointer; }
+.nav-item.activo { color: #6C5CE7; }
+body.hacker.nav-item { color: #006600; }
+body.hacker.nav-item.activo { color: #00FF00; text-shadow: 0 0 5px #00FF00; }
+.nav-icon { width: 24px; height: 24px; margin: 0 auto 2px auto; fill: currentColor; }
+.oculto { display: none; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0; }
+.dia { aspect-ratio: 1; background: #1A1A2E; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+body.hacker.dia { background: #0A0A0A; border: 1px solid #003300; }
+.dia.tiene { background: #6C5CE7; color: white; font-weight: bold; }
+body.hacker.dia.tiene { background: #00FF00; color: #000000; }
+.dia.hoy { border: 2px solid #4ECDC4; }
+body.hacker.dia.hoy { border: 2px solid #00FF00; box-shadow: 0 0 8px #00FF00; }
+.ajuste-item { background: #1A1A2E; padding: 16px; margin: 12px 0; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
+body.hacker.ajuste-item { background: #0A0A0A; border: 1px solid #00FF00; }
+.ajuste-icon { font-size: 24px; }
+.ajuste-content { flex: 1; }
+.ajuste-label { font-weight: bold; margin-bottom: 4px; display: block; font-size: 15px; }
+.ajuste-desc { font-size: 12px; color: #8A8A9E; }
+body.hacker.ajuste-desc { color: #00AA00; }
+.dev-card { background: linear-gradient(135deg, #6C5CE7, #4ECDC4); text-align: center; padding: 20px; margin: 20px 0; border-radius: 16px; color: white; }
+body.hacker.dev-card { background: #001100; border: 2px solid #00FF00; box-shadow: 0 0 15px #00FF00; }
+.dev-card h3 { margin: 0 0 8px 0; font-size: 18px; }
+.dev-card p { margin: 0; font-size: 13px; opacity: 0.9; }
+.btn-peligro { background: #FF4757!important; }
+body.hacker.btn-peligro { background: #330000!important; color: #FF0000!important; border: 1px solid #FF0000!important; }
+</style>
+</head>
+<body>
+
+<div id="p0">
+  <div style="text-align: center; padding: 40px 20px;">
+    <div style="font-size: 16px; color: #8A8A9E; margin-bottom: 8px;" data-txt="bienvenido">Bienvenido a</div>
+    <div style="font-size: 32px; color: #6C5CE7; font-weight: bold; margin-bottom: 30px;">EstudiaApp</div>
+    <input type="text" id="nombre" placeholder="¿Cómo te llamas?" data-placeholder="nombre">
+    <button onclick="entrar()" data-txt="comenzar">Comenzar</button>
+  </div>
+</div>
+
+<div id="p1" class="oculto">
+  <div class="header-inicio">
+    <h1 id="saludo">Hola!</h1>
+    <button class="btn-ajustes" onclick="ir(5)">
+      <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0.44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0.59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    </button>
+  </div>
+  <h2 id="subtitulo" data-txt="tienes">Tienes 0 tareas pendientes</h2>
+  <div class="card-flex">
+    <div class="card-mini" onclick="ir(2)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 0.9-2 2v14c0 1.1 0.9 2 2 2h14c1.1 0 2-0.9 2-2V5c0-1.1-0.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      <div style="margin-top: 6px; font-size: 13px;" data-txt="pendientes">Pendientes</div>
+      <div class="numero verde" id="numPen">0</div>
+    </div>
+    <div class="card-mini" onclick="ir(2)">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      <div style="margin-top: 6px; font-size: 13px;" data-txt="completadas">Completadas</div>
+      <div class="numero morado" id="numCom">0</div>
+    </div>
+  </div>
+</div>
+
+<div id="p2" class="oculto">
+  <h1 data-txt="misTareas">Mis Tareas</h1>
+  <input type="text" id="tareaTitulo" placeholder="Título" data-placeholder="titulo">
+  <input type="text" id="tareaMateria" placeholder="Materia" data-placeholder="materia">
+  <input type="date" id="tareaFecha">
+  <button onclick="agregarTarea()" data-txt="agregarTarea">Agregar Tarea</button>
+  <div id="listaTareas" style="margin-top: 16px;"></div>
+</div>
+
+<div id="p3" class="oculto">
+  <h1 data-txt="calendario">Calendario</h1>
+  <div class="card">
+    <div id="mesAno" style="text-align: center; font-weight: bold; margin-bottom: 10px; font-size: 16px;"></div>
+    <div id="fechaHoy" style="text-align: center; color: #8A8A9E; font-size: 13px; margin-bottom: 10px;"></div>
+    <div class="cal-grid" id="gridCal"></div>
+  </div>
+  <h2 data-txt="tareasDia">Tareas del día</h2>
+  <div id="tareasDia"></div>
+</div>
+
+<div id="p4" class="oculto">
+  <div class="card promedio-box">
+    <div style="color: white; font-size: 13px; margin-bottom: 6px;" data-txt="promedioGen">Promedio General</div>
+    <div class="promedio-num" id="promedio">0.0</div>
+  </div>
+  <h2 data-txt="misMaterias">Mis Materias</h2>
+  <input type="text" id="matNombre" placeholder="Nombre materia" data-placeholder="nombreMateria">
+  <input type="number" id="matNota" placeholder="Nota 0-10" min="0" max="10" step="0.1" data-placeholder="nota">
+  <button onclick="agregarMateria()" data-txt="agregarMateria">Agregar Materia</button>
+  <div id="listaMaterias" style="margin-top: 16px;"></div>
+</div>
+
+<div id="p5" class="oculto">
+  <h1 data-txt="ajustes">Ajustes ⚙️</h1>
+
+  <div class="ajuste-item">
+    <div class="ajuste-icon">🎨</div>
+    <div class="ajuste-content">
+      <label class="ajuste-label" data-txt="tema">Tema de la App</label>
+      <div class="ajuste-desc" data-txt="temaDesc">Personaliza los colores</div>
+    </div>
+    <select id="selectTema" onchange="cambiarTema(this.value)" style="width: auto; margin: 0;">
+      <option value="default">Default</option>
+      <option value="hacker">💚 Hacker</option>
+    </select>
+  </div>
+
+  <div class="ajuste-item">
+    <div class="ajuste-icon">🌍</div>
+    <div class="ajuste-content">
+      <label class="ajuste-label" data-txt="idioma">Idioma</label>
+      <div class="ajuste-desc" data-txt="idiomaDesc">Cambia el idioma</div>
+    </div>
+    <select id="selectIdioma" onchange="cambiarIdioma(this.value)" style="width: auto; margin: 0;">
+      <option value="es">🇲🇽 Español</option>
+      <option value="en">🇺🇸 English</option>
+    </select>
+  </div>
+
+  <div class="ajuste-item" onclick="window.open('https://t.me/+eSpPwo13M1lhOTlh', '_system')" style="cursor: pointer;">
+    <div class="ajuste-icon">📱</div>
+    <div class="ajuste-content">
+      <label class="ajuste-label" data-txt="grupoTel">Grupo de Telegram</label>
+      <div class="ajuste-desc" data-txt="grupoTelDesc">Únete a la comunidad de EstudiaApp</div>
+    </div>
+    <div style="font-size: 20px;">→</div>
+  </div>
+
+  <div class="ajuste-item" onclick="borrarTareas()" style="cursor: pointer;">
+    <div class="ajuste-icon">🗑️</div>
+    <div class="ajuste-content">
+      <label class="ajuste-label" style="color: #FF9500;" data-txt="borrarTareas">Borrar todas las tareas</label>
+      <div class="ajuste-desc" data-txt="borrarTareasDesc">Elimina solo las tareas, nada más</div>
+    </div>
+    <div style="font-size: 20px; color: #FF9500;">→</div>
+  </div>
+
+  <div class="ajuste-item" onclick="reiniciarApp()" style="cursor: pointer;">
+    <div class="ajuste-icon">💀</div>
+    <div class="ajuste-content">
+      <label class="ajuste-label" style="color: #FF4757;" data-txt="reiniciar">Reiniciar App</label>
+      <div class="ajuste-desc" data-txt="reiniciarDesc">Borra TODOS los datos y empieza de cero</div>
+    </div>
+    <div style="font-size: 20px; color: #FF4757;">→</div>
+  </div>
+
+  <div class="dev-card">
+    <h3 data-txt="dev">👨‍💻 Desarrollador</h3>
+    <p><span data-txt="creado">Creado con ❤️ por</span> <b>Cristian-Arpann</b></p>
+    <p style="margin-top: 8px; font-size: 11px;">EstudiaApp v1.0</p>
+  </div>
+</div>
+
+<div class="nav oculto" id="nav">
+  <div class="nav-item activo" onclick="ir(1)">
+    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <div data-txt="inicio">Inicio</div>
+  </div>
+  <div class="nav-item" onclick="ir(2)">
+    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 0.9-2 2v14c0 1.1 0.9 2 2 2h14c1.1 0 2-0.9 2-2V5c0-1.1-0.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+    <div data-txt="tareas">Tareas</div>
+  </div>
+  <div class="nav-item" onclick="ir(3)">
+    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99 0.9-1.99 2L3 19c0 1.1 0.89 2 2 2h14c1.1 0 2-0.9 2-2V5c0-1.1-0.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+    <div data-txt="calendario">Calendario</div>
+  </div>
+  <div class="nav-item" onclick="ir(4)">
+    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+    <div data-txt="notas">Notas</div>
+  </div>
+</div>
+<script>
+var nombre = localStorage.getItem('nombreUsuario') || '';
+var tareas = JSON.parse(localStorage.getItem('tareasGuardadas') || '[]');
+var materias = JSON.parse(localStorage.getItem('materiasGuardadas') || '[]');
+var tema = localStorage.getItem('temaApp') || 'default';
+var idioma = localStorage.getItem('idiomaApp') || 'es';
+
+function getHoyStr() {
+  return new Date().toLocaleDateString('en-CA');
+}
+
+var textos = {
+  es: {
+    bienvenido: 'Bienvenido a',
+    comenzar: 'Comenzar',
+    hola: 'Hola',
+    tienes: 'Tienes',
+    pendientes: 'pendientes',
+    tareas: 'tareas',
+    completadas: 'Completadas',
+    misTareas: 'Mis Tareas',
+    titulo: 'Título',
+    materia: 'Materia',
+    agregarTarea: 'Agregar Tarea',
+    calendario: 'Calendario',
+    tareasDia: 'Tareas del día',
+    promedioGen: 'Promedio General',
+    misMaterias: 'Mis Materias',
+    nombreMateria: 'Nombre materia',
+    nota: 'Nota 0-10',
+    agregarMateria: 'Agregar Materia',
+    inicio: 'Inicio',
+    notas: 'Notas',
+    ajustes: 'Ajustes ⚙️',
+    tema: 'Tema de la App',
+    temaDesc: 'Personaliza los colores',
+    idioma: 'Idioma',
+    idiomaDesc: 'Cambia el idioma',
+    nombre: '¿Cómo te llamas?',
+    grupoTel: 'Grupo de Telegram',
+    grupoTelDesc: 'Únete a la comunidad de EstudiaApp',
+    borrarTareas: 'Borrar todas las tareas',
+    borrarTareasDesc: 'Elimina solo las tareas, nada más',
+    reiniciar: 'Reiniciar App',
+    reiniciarDesc: 'Borra TODOS los datos y empieza de cero',
+    dev: '👨‍💻 Desarrollador',
+    creado: 'Creado con ❤️ por',
+    noHayTareas: 'No hay tareas',
+    agregaMaterias: 'Agrega materias',
+    tareasHoy: 'Tareas para hoy:'
+  },
+  en: {
+    bienvenido: 'Welcome to',
+    comenzar: 'Start',
+    hola: 'Hello',
+    tienes: 'You have',
+    pendientes: 'pending',
+    tareas: 'tasks',
+    completadas: 'Completed',
+    misTareas: 'My Tasks',
+    titulo: 'Title',
+    materia: 'Subject',
+    agregarTarea: 'Add Task',
+    calendario: 'Calendar',
+    tareasDia: 'Tasks of the day',
+    promedioGen: 'General Average',
+    misMaterias: 'My Subjects',
+    nombreMateria: 'Subject name',
+    nota: 'Grade 0-10',
+    agregarMateria: 'Add Subject',
+    inicio: 'Home',
+    notas: 'Grades',
+    ajustes: 'Settings ⚙️',
+    tema: 'App Theme',
+    temaDesc: 'Customize colors',
+    idioma: 'Language',
+    idiomaDesc: 'Change language',
+    nombre: 'What is your name?',
+    grupoTel: 'Telegram Group',
+    grupoTelDesc: 'Join the EstudiaApp community',
+    borrarTareas: 'Delete all tasks',
+    borrarTareasDesc: 'Delete only tasks, nothing else',
+    reiniciar: 'Reset App',
+    reiniciarDesc: 'Delete ALL data and start over',
+    dev: '👨‍💻 Developer',
+    creado: 'Made with ❤️ by',
+    noHayTareas: 'No tasks',
+    agregaMaterias: 'Add subjects',
+    tareasHoy: 'Tasks for today:'
+  }
+};
+
+function aplicarIdioma() {
+  var t = textos[idioma];
+  document.querySelectorAll('[data-txt]').forEach(function(el) {
+    var clave = el.getAttribute('data-txt');
+    if (t[clave]) el.innerHTML = t[clave];
+  });
+  document.querySelectorAll('[data-placeholder]').forEach(function(el) {
+    var clave = el.getAttribute('data-placeholder');
+    if (t[clave]) el.placeholder = t[clave];
+  });
+  actualizarInicio();
+  mostrarTareas();
+  mostrarMaterias();
+  hacerCal();
+  mostrarTareasDia();
+}
+
+function cambiarIdioma(nuevo) {
+  idioma = nuevo;
+  localStorage.setItem('idiomaApp', idioma);
+  aplicarIdioma();
+}
+
+function cambiarTema(nuevo) {
+  tema = nuevo;
+  localStorage.setItem('temaApp', tema);
+  if (tema == 'hacker') document.body.className = 'hacker';
+  else document.body.className = '';
+}
+
+function borrarTareas() {
+  var msg = idioma == 'es'? '¿Seguro que quieres borrar TODAS las tareas?' : 'Are you sure you want to delete ALL tasks?';
+  if (confirm(msg)) {
+    tareas = [];
+    localStorage.setItem('tareasGuardadas', JSON.stringify(tareas));
+    mostrarTareas();
+    actualizarInicio();
+    hacerCal();
+    mostrarTareasDia();
+    alert(idioma == 'es'? 'Tus tareas han sido eliminadas' : 'Tasks deleted');
+  }
+}
+
+function reiniciarApp() {
+  var msg = idioma == 'es'? '¿Seguro que quieres borrar TODOS los datos? Esta acción no se puede deshacer.' : 'Are you sure you want to delete ALL data? This cannot be undone.';
+  if (confirm(msg)) {
+    localStorage.clear();
+    location.reload();
+  }
+}
+
+function inicio() {
+  if (tema == 'hacker') document.body.className = 'hacker';
+  document.getElementById('selectTema').value = tema;
+  document.getElementById('selectIdioma').value = idioma;
+  aplicarIdioma();
+
+  if (nombre == '') {
+    ver(0);
+    document.getElementById('nav').className = 'nav oculto';
+  } else {
+    ver(1);
+    document.getElementById('nav').className = 'nav';
+    actualizarInicio();
+    mostrarTareas();
+    hacerCal();
+    mostrarMaterias();
+    mostrarTareasDia();
+  }
+}
+
+function ver(num) {
+  for (var i = 0; i <= 5; i++) {
+    var p = document.getElementById('p' + i);
+    if (p) p.style.display = 'none';
+  }
+  document.getElementById('p' + num).style.display = 'block';
+
+  var items = document.getElementsByClassName('nav-item');
+  for (var i = 0; i < items.length; i++) {
+    items[i].className = 'nav-item';
+  }
+  if (num > 0 && num <= 4) items[num - 1].className = 'nav-item activo';
+
+  if (num == 3) {
+    hacerCal();
+    mostrarTareasDia();
+  }
+}
+
+function ir(num) { ver(num); }
+
+function entrar() {
+  var n = document.getElementById('nombre').value;
+  if (n == '') { alert(idioma == 'es'? 'Pon tu nombre' : 'Enter your name'); return; }
+  nombre = n;
+  localStorage.setItem('nombreUsuario', nombre);
+  ver(1);
+  document.getElementById('nav').className = 'nav';
+  actualizarInicio();
+}
+
+function actualizarInicio() {
+  var t = textos[idioma];
+  document.getElementById('saludo').innerHTML = t.hola + ' ' + nombre + '!';
+  var pen = 0;
+  var com = 0;
+  for (var i = 0; i < tareas.length; i++) {
+    if (tareas[i].com) com++;
+    else pen++;
+  }
+  document.getElementById('subtitulo').innerHTML = t.tienes + ' ' + pen + ' ' + t.tareas + ' ' + t.pendientes;
+  document.getElementById('numPen').innerHTML = pen;
+  document.getElementById('numCom').innerHTML = com;
+}
+
+function agregarTarea() {
+  var t = document.getElementById('tareaTitulo').value;
+  var m = document.getElementById('tareaMateria').value;
+  var f = document.getElementById('tareaFecha').value;
+  if (t == '' || m == '' || f == '') {
+    alert(idioma == 'es'? 'Llena todos los campos' : 'Fill all fields');
+    return;
+  }
+  tareas.push({ titulo: t, materia: m, fecha: f, com: false });
+  localStorage.setItem('tareasGuardadas', JSON.stringify(tareas));
+  document.getElementById('tareaTitulo').value = '';
+  document.getElementById('tareaMateria').value = '';
+  document.getElementById('tareaFecha').value = '';
+  mostrarTareas();
+  actualizarInicio();
+  hacerCal();
+  mostrarTareasDia();
+}
+
+function mostrarTareas() {
+  var t = textos[idioma];
+  var lista = document.getElementById('listaTareas');
+  if (tareas.length == 0) {
+    lista.innerHTML = '<div class="empty">' + t.noHayTareas + '</div>';
+    return;
+  }
+  lista.innerHTML = '';
+  for (var i = tareas.length - 1; i >= 0; i--) {
+    var tar = tareas[i];
+    var claseCheck = tar.com? 'check activo' : 'check';
+    var claseTexto = tar.com? 'tarea-texto completada' : 'tarea-texto';
+    lista.innerHTML += '<div class="tarea"><div class="' + claseCheck + '" onclick="marcarCompleta(' + i + ')"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41z"/></svg></div><div class="' + claseTexto + '"><b>' + tar.titulo + '</b><br><span style="font-size:12px;color:#8A8A9E">' + tar.materia + ' • ' + tar.fecha + '</span></div></div>';
+  }
+}
+
+function marcarCompleta(i) {
+  tareas[i].com =!tareas[i].com;
+  localStorage.setItem('tareasGuardadas', JSON.stringify(tareas));
+  mostrarTareas();
+  actualizarInicio();
+  hacerCal();
+  mostrarTareasDia();
+}
+
+function hacerCal() {
+  var fecha = new Date();
+  var mes = fecha.getMonth();
+  var ano = fecha.getFullYear();
+  var diaHoy = fecha.getDate();
+  var primer = new Date(ano, mes, 1).getDay();
+  var dias = new Date(ano, mes + 1, 0).getDate();
+
+  var opcionesMes = { month: 'long', year: 'numeric' };
+  var opcionesHoy = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+
+  document.getElementById('mesAno').innerHTML = fecha.toLocaleDateString(idioma == 'es'? 'es-MX' : 'en-US', opcionesMes);
+  document.getElementById('fechaHoy').innerHTML = (idioma == 'es'? 'Hoy es: ' : 'Today is: ') + fecha.toLocaleDateString(idioma == 'es'? 'es-MX' : 'en-US', opcionesHoy);
+
+  var grid = document.getElementById('gridCal');
+  grid.innerHTML = '';
+
+  for (var i = 0; i < primer; i++) grid.innerHTML += '<div></div>';
+
+  for (var d = 1; d <= dias; d++) {
+    var fechaStr = ano + '-' + String(mes + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    var tiene = false;
+    for (var j = 0; j < tareas.length; j++) {
+      if (tareas[j].fecha == fechaStr &&!tareas[j].com) { tiene = true; break; }
+    }
+    var esHoy = (d == diaHoy)? ' hoy' : '';
+    grid.innerHTML += '<div class="dia' + (tiene? ' tiene' : '') + esHoy + '">' + d + '</div>';
+  }
+}
+
+function mostrarTareasDia() {
+  var t = textos[idioma];
+  var contenedor = document.getElementById('tareasDia');
+  var hoyStr = getHoyStr();
+  var tareasHoy = tareas.filter(function(tar) { return tar.fecha == hoyStr &&!tar.com; });
+
+  if (tareasHoy.length == 0) {
+    contenedor.innerHTML = '<div class="empty">' + t.noHayTareas + '</div>';
+    return;
+  }
+
+  contenedor.innerHTML = '';
+  for (var i = 0; i < tareasHoy.length; i++) {
+    var tar = tareasHoy[i];
+    contenedor.innerHTML += '<div class="tarea"><div class="tarea-texto"><b>' + tar.titulo + '</b><br><span style="font-size:12px;color:#8A8A9E">' + tar.materia + '</span></div></div>';
+  }
+}
+
+function agregarMateria() {
+  var n = document.getElementById('matNombre').value;
+  var nota = parseFloat(document.getElementById('matNota').value);
+  if (n == '' || isNaN(nota) || nota < 0 || nota > 10) {
+    alert(idioma == 'es'? 'Datos inválidos. Nota debe ser de 0 a 10' : 'Invalid data. Grade must be 0-10');
+    return;
+  }
+  materias.push({ nombre: n, nota: nota });
+  localStorage.setItem('materiasGuardadas', JSON.stringify(materias));
+  document.getElementById('matNombre').value = '';
+  document.getElementById('matNota').value = '';
+  mostrarMaterias();
+}
+
+function borrarMateria(i) {
+  var msg = idioma == 'es'? '¿Borrar esta materia?' : 'Delete this subject?';
+  if (confirm(msg)) {
+    materias.splice(i, 1);
+    localStorage.setItem('materiasGuardadas', JSON.stringify(materias));
+    mostrarMaterias();
+  }
+}
+
+function mostrarMaterias() {
+  var t = textos[idioma];
+  var lista = document.getElementById('listaMaterias');
+  if (materias.length == 0) {
+    lista.innerHTML = '<div class="empty">' + t.agregaMaterias + '</div>';
+    document.getElementById('promedio').innerHTML = '0.0';
+    return;
+  }
+  var suma = 0;
+  lista.innerHTML = '';
+  for (var i = 0; i < materias.length; i++) {
+    var m = materias[i];
+    suma += m.nota;
+    lista.innerHTML += '<div class="materia"><button class="btn-borrar-materia" onclick="borrarMateria(' + i + ')">X</button><div class="materia-top"><div class="materia-nombre">' + m.nombre + '</div><div class="materia-nota">' + m.nota.toFixed(1) + '</div></div><div class="barra"><div class="barra-relleno" style="width: ' + (m.nota * 10) + '%"></div></div></div>';
+  }
+  document.getElementById('promedio').innerHTML = (suma / materias.length).toFixed(1);
+}
+
+inicio();
+</script>
+</body>
+</html>
