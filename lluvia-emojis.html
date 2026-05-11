@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lluvia de Emojis 🚀</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #1a2a6c, #b21f1f, #fdbb2d);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            user-select: none;
+        }
+
+        h1 {
+            position: absolute;
+            top: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .emoji {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .emoji:hover {
+            transform: scale(1.5) rotate(20deg);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¡Lluvia de Emojis! 🎉</h1>
+    <div class="click-hint">Haz clic en los emojis para explotarlos ✨</div>
+
+    <script>
+        const emojis = ['🚀', '⭐', '🍕', '🐱', '🌈', '🔥', '💎', '🎈', '🍦', '🎸', '👽', '🍩'];
+        const body = document.body;
+
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Posición aleatoria horizontal
+            emoji.style.left = Math.random() * 100 + 'vw';
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 20 + 20; // entre 20px y 40px
+            emoji.style.fontSize = size + 'px';
+            
+            // Duración de caída aleatoria
+            const duration = Math.random() * 3 + 2; // entre 2s y 5s
+            emoji.style.animationDuration = duration + 's';
+
+            // Evento clic para "explotar"
+            emoji.addEventListener('click', () => {
+                emoji.style.transform = 'scale(2)';
+                emoji.style.opacity = '0';
+                setTimeout(() => emoji.remove(), 200);
+            });
+
+            body.appendChild(emoji);
+
+            // Eliminar el emoji después de que termine la animación para no saturar memoria
+            setTimeout(() => {
+                if (emoji.parentNode) {
+                    emoji.remove();
+                }
+            }, duration * 1000);
+        }
+
+        // Crear un emoji cada 300ms
+        setInterval(createEmoji, 300);
+    </script>
+</body>
+</html>
